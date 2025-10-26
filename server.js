@@ -133,9 +133,27 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
+  const os = require('os');
+  const interfaces = os.networkInterfaces();
+  let localIP = 'localhost';
+  
+  // ローカルIPアドレスを取得
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        localIP = iface.address;
+        break;
+      }
+    }
+  }
+  
   console.log(`\n✨ サーバーが起動しました！`);
-  console.log(`🌐 http://localhost:${PORT}`);
+  console.log(`\n📍 ローカルアクセス:`);
+  console.log(`   🌐 http://localhost:${PORT}`);
+  console.log(`\n📍 ネットワークアクセス（チームメンバー用）:`);
+  console.log(`   🌐 http://${localIP}:${PORT}`);
+  console.log(`\n💡 チームメンバーにこのURLを共有してください！`);
   console.log(`\n停止するには Ctrl+C を押してください\n`);
 });
 
