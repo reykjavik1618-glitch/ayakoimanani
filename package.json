@@ -1,0 +1,21 @@
+{
+  "name": "ayakoimanani",
+  "version": "1.0.0",
+  "description": "いまなにしてる？タイムラインアプリ",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node server.js",
+    "dev:vercel": "vercel dev",
+    "build": "echo 'No build step required'",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/node": "^3.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  },
+  "keywords": ["timeline", "social", "vercel"],
+  "author": "",
+  "license": "MIT"
+}
